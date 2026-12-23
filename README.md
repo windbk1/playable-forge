@@ -46,6 +46,17 @@ Playable.onReady(startGame);
 installButton.onclick = () => Playable.cta();
 ```
 
+## Examples
+| | |
+|---|---|
+| <img src="docs/images/basic-play.png" width="180"> | <img src="docs/images/basic-endcard.png" width="180"> |
+
+- [`examples/hello`](examples/hello): package an existing build in one command
+- [`templates/basic`](templates/basic): full tap game with tutorial hand, timer and end card
+- Video → playable walkthrough
+
+All of these are tested on all 6 networks. Commands, outputs and test results are in [examples/README.md](examples/README.md).
+
 ## Docs
 | | |
 |---|---|

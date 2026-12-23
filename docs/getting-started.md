@@ -32,3 +32,6 @@ npx playable-forge my-playable
 
 ## 4. From a gameplay video, with an AI agent
 See [video-to-playable.md](video-to-playable.md).
+
+## Examples
+Runnable examples with screenshots and test results: [examples/README.md](../examples/README.md).
