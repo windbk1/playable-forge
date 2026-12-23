@@ -85,7 +85,7 @@ Commands and test results: [examples/README.md](examples/README.md).
 | [Roadmap](docs/roadmap.md) | milestones and open tasks |
 
 ## Roadmap
-v0.3 to v0.6 are done. Left for v1.0: the API freeze, the public demo site and launch. See [docs/roadmap.md](docs/roadmap.md).
+Everything planned up to v1.0 is done. See [docs/roadmap.md](docs/roadmap.md).
 
 ## Contributing
 Network rules change all the time, so spec updates are the most valuable PRs. See [CONTRIBUTING.md](CONTRIBUTING.md).

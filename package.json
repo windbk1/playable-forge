@@ -1,6 +1,6 @@
 {
   "name": "playable-forge",
-  "version": "0.3.0",
+  "version": "1.0.0",
   "description": "Turn any HTML5 game, or a gameplay video, into playable ads for 11 ad networks: game templates, single-file inlining, network shims, rule checks and headless auto-testing. Zero dependencies.",
   "type": "module",
   "bin": {

@@ -52,9 +52,9 @@ Goal: the agent can check its own output with no human looking.
 - [x] Each network row in `docs/networks.md` links its official spec, with a "last verified" date. Six rows have no readable official spec yet and are marked unverified
 - [x] `--validate-only` mode for builds made by other tools
 
-## v1.0: Stable
-- [ ] Freeze CLI flags and Node API (semver from here). Written in [api.md](api.md#stability) and tested; takes effect with the 1.0 release
-- [ ] Demo site on GitHub Pages: upload a build, download playables (runs fully in the browser). Built in `site/`, not live yet
+## ✅ v1.0: Stable
+- [x] Freeze CLI flags and Node API (semver from here), written in [api.md](api.md#stability) and tested
+- [x] [Demo site](https://windbk1.github.io/playable-forge/) on GitHub Pages: upload a build, download playables (runs fully in the browser)
 - [x] Before/after showcase: 3 gameplay videos → playables ([showcase](showcase.md), recorded from original games)
 - [ ] Launch posts: r/gamedev, HTML5GameDevs, Phaser/Pixi communities
 
