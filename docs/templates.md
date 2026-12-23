@@ -5,6 +5,7 @@ A template is a small finished game: one mechanic, a tutorial hand, sound, a win
 <table>
 <tr><td align="center"><img src="images/templates/basic.gif" width="180" alt="basic template"><br><code>basic</code></td><td align="center"><img src="images/templates/drag.gif" width="180" alt="drag template"><br><code>drag</code></td><td align="center"><img src="images/templates/swipe.gif" width="180" alt="swipe template"><br><code>swipe</code></td><td align="center"><img src="images/templates/merge.gif" width="180" alt="merge template"><br><code>merge</code></td></tr>
 <tr><td align="center"><img src="images/templates/sort.gif" width="180" alt="sort template"><br><code>sort</code></td><td align="center"><img src="images/templates/aim.gif" width="180" alt="aim template"><br><code>aim</code></td><td align="center"><img src="images/templates/connect.gif" width="180" alt="connect template"><br><code>connect</code></td><td align="center"><img src="images/templates/runner-gates.gif" width="180" alt="runner-gates template"><br><code>runner-gates</code></td></tr>
+<tr><td align="center"><img src="images/templates/match3.gif" width="180" alt="match3 template"><br><code>match3</code></td><td align="center"><img src="images/templates/bubbles.gif" width="180" alt="bubbles template"><br><code>bubbles</code></td><td align="center"><img src="images/templates/blocks.gif" width="180" alt="blocks template"><br><code>blocks</code></td><td align="center"><img src="images/templates/stack.gif" width="180" alt="stack template"><br><code>stack</code></td></tr>
 </table>
 
 | template | input | the player's one action |
@@ -17,6 +18,10 @@ A template is a small finished game: one mechanic, a tutorial hand, sound, a win
 | `aim` | pull and release | Pull back, let go, hit the targets |
 | `connect` | draw | Draw a line between matching points |
 | `runner-gates` | steer | Slide the crowd through + and × gates |
+| `match3` | swipe | Swap two neighbours to line up three |
+| `bubbles` | aim and release | Shoot a bubble to pop three of a color |
+| `blocks` | drag | Drop shapes on the grid to fill a row |
+| `stack` | tap | Drop each layer on the tower in time |
 
 ```bash
 npx playable-forge init my-playable --template merge   # or set "template" in spec.json

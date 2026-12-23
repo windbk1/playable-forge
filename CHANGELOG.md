@@ -7,7 +7,7 @@ Format: [Keep a Changelog](https://keepachangelog.com), versioning: [SemVer](htt
 First stable release. From here semver covers the CLI, the Node API and the template contract ([details](docs/api.md#stability)). 0.3.0 was never published; its changes are here.
 
 ### Added
-- Templates `drag`, `swipe`, `merge`, `sort`, `aim`, `connect` and `runner-gates`, with sound, effects, and win and lose end cards. `spec.template` picks one.
+- Templates `drag`, `swipe`, `merge`, `sort`, `aim`, `connect`, `runner-gates`, `match3`, `bubbles`, `blocks` and `stack`, with sound, effects, and win and lose end cards. `spec.template` picks one.
 - `test` command: plays packages in headless Chrome with mocked ad APIs, writes `report.html` and `report.json`.
 - Networks TikTok / Pangle, Liftoff, Moloco, Snapchat and Digital Turbine.
 - Static rules on every build, and `--validate-only` for playables made by other tools.

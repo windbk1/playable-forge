@@ -12,7 +12,7 @@ Tools: `npx playable-forge` (Node 18+), `ffmpeg` on PATH, and Chrome or chrome-h
    Look at `work/sheet.jpg` first (one image, tiles left-to-right in time order; each tile's time is in `work/video.json`). Open single `work/frames/NN.jpg` only where the sheet is unclear. Don't send the video or every frame to a model.
 
 2. **Write the spec** — fill every TODO in `work/spec.json`:
-   - `template`: the closest of `basic` (tap), `drag`, `swipe`, `merge`, `sort`, `aim`, `connect`, `runner-gates`.
+   - `template`: the closest of `basic` (tap), `drag`, `swipe`, `merge`, `sort`, `aim`, `connect`, `runner-gates`, `match3`, `bubbles`, `blocks`, `stack`.
    - `hook`: what grabs attention in the first 3 s.
    - `mechanic`: the ONE core action and what counts as success.
    - `winAfterActions`: successes until the end card (3–8; playables are 15–30 s).

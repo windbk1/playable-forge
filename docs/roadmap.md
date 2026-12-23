@@ -23,6 +23,10 @@ Goal: the agent picks a proven template instead of writing a game from scratch.
 - [x] `aim`: pull-and-release aim and shoot
 - [x] `connect`: draw a line between matching points
 - [x] `runner-gates`: steer through +/× gates
+- [x] `match3`: swap neighbours to match three
+- [x] `bubbles`: aim and shoot to pop three of a color
+- [x] `blocks`: drag shapes to fill a row
+- [x] `stack`: tap to drop layers on a tower
 - [x] `spec.template` field + `init` picks the template from the spec
 - [x] Template gallery page in `docs/templates.md` with a GIF per template
 

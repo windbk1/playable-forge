@@ -73,7 +73,7 @@ export function specSkeleton(info) {
     palette: { bg: info.palette?.bg ?? '#1d2b53', primary: info.palette?.primary ?? '#ffcc00', text: info.palette?.text ?? '#ffffff' },
     hook: 'TODO what the first 3 seconds of the video show',
     template: 'basic',
-    mechanic: 'TODO the one core action and its goal, then set template to the closest of: aim, basic, connect, drag, merge, runner-gates, sort, swipe',
+    mechanic: 'TODO the one core action and its goal, then set template to the closest of: aim, basic, blocks, bubbles, connect, drag, match3, merge, runner-gates, sort, stack, swipe',
     tutorial: 'Tap to play',
     winAfterActions: 5,
     maxSeconds: 25,
