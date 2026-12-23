@@ -2,6 +2,8 @@
 Format: [Keep a Changelog](https://keepachangelog.com), versioning: [SemVer](https://semver.org).
 
 ## [Unreleased]
+
+## [0.3.0] - 2026-12-23
 ### Added
 - Templates `drag`, `swipe`, `merge`, `sort`, `aim`, `connect` and `runner-gates`, with sound, effects, and win and lose end cards. `spec.template` picks one.
 - `test` command: plays packages in headless Chrome with mocked ad APIs, writes `report.html` and `report.json`.
