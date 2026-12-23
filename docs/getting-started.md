@@ -35,7 +35,7 @@ npx serve my-playable          # play it
 npx playable-forge my-playable
 ```
 
-Twelve mechanics to choose from: [templates.md](templates.md).
+Sixteen mechanics to choose from: [templates.md](templates.md).
 
 ## 4. From a gameplay video, with an AI agent
 See [video-to-playable.md](video-to-playable.md).

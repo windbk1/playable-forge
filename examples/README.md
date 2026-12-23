@@ -32,7 +32,7 @@ Open `out/hello/playable-meta.html` straight from disk. The CSS, JS and SVG are 
 
 **Key point:** `index.html` stubs `Playable` for local dev with `window.Playable ??= {...}`. In packaged builds the network shim defines `Playable` first, so the stub is skipped.
 
-## 2. Templates: twelve small games
+## 2. Templates: sixteen small games
 
 ```bash
 npx playable-forge init my-playable --template merge
@@ -50,7 +50,7 @@ Tested 2026-12-23 in portrait and landscape:
 
 | | packages | passed |
 |---|---|---|
-| 12 templates | 132 | 132 |
+| 16 templates | 176 | 176 |
 | 3 showcase playables | 33 | 33 |
 
 The tests in `test/` repeat a smaller set on every commit. None of these files has been run through the ad networks' own preview tools.

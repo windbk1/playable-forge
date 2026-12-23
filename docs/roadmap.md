@@ -27,6 +27,10 @@ Goal: the agent picks a proven template instead of writing a game from scratch.
 - [x] `bubbles`: aim and shoot to pop three of a color
 - [x] `blocks`: drag shapes to fill a row
 - [x] `stack`: tap to drop layers on a tower
+- [x] `parking`: tap cars in the right order to clear the lot
+- [x] `slice`: swipe through fruit, avoid bombs
+- [x] `memory`: flip cards to find pairs
+- [x] `hole`: steer a growing hole to swallow things
 - [x] `spec.template` field + `init` picks the template from the spec
 - [x] Template gallery page in `docs/templates.md` with a GIF per template
 
