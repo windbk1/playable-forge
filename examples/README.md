@@ -21,12 +21,12 @@ Run it from the repo root:
 npx playable-forge examples/hello -o out/hello -s https://example.com/app
 ```
 ```text
-OK   AppLovin         2 KB /   5120 KB  out/hello/playable-applovin.html
-OK   Unity Ads        2 KB /   5120 KB  out/hello/playable-unity.html
-OK   ironSource       2 KB /   5120 KB  out/hello/playable-ironsource.html
-OK   Mintegral        2 KB /   5120 KB  out/hello/playable-mintegral.zip
+OK   AppLovin         1 KB /   5120 KB  out/hello/playable-applovin.html
+OK   Unity Ads        1 KB /   5120 KB  out/hello/playable-unity.html
+OK   ironSource       1 KB /   5120 KB  out/hello/playable-ironsource.html
+OK   Mintegral        1 KB /   5120 KB  out/hello/playable-mintegral.zip
 OK   Google Ads       2 KB /   5120 KB  out/hello/playable-google.zip
-OK   Meta             2 KB /   5120 KB  out/hello/playable-meta.html
+OK   Meta             1 KB /   2048 KB  out/hello/playable-meta.html
 ```
 Open `out/hello/playable-meta.html` straight from disk. The CSS, JS and SVG are all inlined, so nothing else is loaded.
 
