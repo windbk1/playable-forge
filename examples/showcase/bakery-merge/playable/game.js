@@ -1,6 +1,11 @@
 // merge template with the sprites cut from gameplay.mp4 (see crops.json).
 const load = (src) => Object.assign(new Image(), { src });
-const ART = [load('art/cookie.png'), load('art/donut.png'), load('art/cupcake.png'), load('art/cake.png'), load('art/crown.png')];
+const ART = [load('art/cookie.png'), load('art/donut.png'), load('art/cupcake.png'), load('art/cake.png'), load('art/crown.png')], BG = load('art/bg.jpg');
+const scene = (g, hud) => {
+  const w = R.right - R.left, h = R.bottom - R.top, k = Math.max(w / BG.width, h / BG.height);
+  g.drawImage(BG, R.left + (w - BG.width * k) / 2, R.bottom - BG.height * k, BG.width * k, BG.height * k);
+  if (!R.ended) R.box(14, 8, 332, 66, 24, hud, 5);
+};
 const COLORS = ['#e0a052', '#ff7fb0', '#4fb3d9', '#ff9ec4', '#ffc233'];
 const N = 4, CELL = 78, X0 = 180 - (N * CELL) / 2, Y0 = 150;
 const pos = (i) => [X0 + (i % N + 0.5) * CELL, Y0 + (Math.floor(i / N) + 0.5) * CELL];
@@ -44,13 +49,14 @@ window.Game = {
     g.drawImage(im, x - im.width * s / 2, y - im.height * s / 2, im.width * s, im.height * s);
   },
   draw(g) {
-    R.box(X0 - 12, Y0 - 12, N * CELL + 24, N * CELL + 24, 24, '#c98a55', 8);
+    scene(g, '#ff6f91');
+    R.box(X0 - 12, Y0 - 12, N * CELL + 24, N * CELL + 24, 24, '#ff9db5', 8);
     for (let i = 0; i < N * N; i++) {
       const [x, y] = pos(i);
-      g.fillStyle = '#fff6e6'; g.beginPath(); g.roundRect(x - 35, y - 35, 70, 70, 14); g.fill();
+      g.fillStyle = '#fffaf3'; g.beginPath(); g.roundRect(x - 35, y - 35, 70, 70, 14); g.fill();
       if (this.cells[i] !== null && i !== this.from) this.gem(g, x, y, this.cells[i], 1 + 0.35 * Math.sin((this.pop[i] ?? 0) * Math.PI));
     }
     if (this.from >= 0) this.gem(g, this.x, this.y - 10, this.cells[this.from], 1.2);
-    R.text('Bake the crown!', 180, 530, 26); this.gem(g, 180, 585, 4, 1 + 0.06 * Math.sin(R.t * 4));
+    R.box(70, 498, 220, 44, 22, '#ff6f91', 5); R.text('Bake the crown!', 180, 521, 22); this.gem(g, 180, 588, 4, 1 + 0.06 * Math.sin(R.t * 4));
   },
 };

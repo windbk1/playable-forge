@@ -50,6 +50,8 @@ All art is drawn in code, so a packaged template is about 20 KB. Every template 
 }
 ```
 
+`endCard.overlay` (optional) is the colour laid over the game behind the end card, for example `"#ff6f91"`. Default: dark.
+
 ## `window.Game`
 The game draws on a 360×640 stage that the shell scales and centers on any screen.
 

@@ -1,13 +1,18 @@
-// aim template with the sprites cut from gameplay.mp4 (see crops.json).
+// aim template: the planet is cut from gameplay.mp4 (see crops.json), the rest comes from ../art.
 const load = (src) => Object.assign(new Image(), { src });
-const UFO = load('art/ufo.png'), PLANET = load('art/planet.png');
+const UFOS = [load('art/ufo-pink.png'), load('art/ufo-blue.png')], PLANET = load('art/planet.png'), SHOT = load('art/slingshot.png'), BG = load('art/bg.jpg');
 const sprite = (g, im, x, y, w) => g.drawImage(im, x - w / 2, y - w * im.height / im.width / 2, w, w * im.height / im.width);
+const scene = (g, hud) => {
+  const w = R.right - R.left, h = R.bottom - R.top, k = Math.max(w / BG.width, h / BG.height);
+  g.drawImage(BG, R.left + (w - BG.width * k) / 2, R.bottom - BG.height * k, BG.width * k, BG.height * k);
+  if (!R.ended) R.box(14, 8, 332, 66, 24, hud, 5);
+};
 const TARGETS = [[180, 190], [80, 230], [290, 250], [130, 130]];
 const SLING = [180, 500], G = 700, POWER = 9, MAX = 110, FLIGHT = 0.75;
 
 window.Game = {
   pull: null, ball: null, targets: [],
-  init() { this.targets = TARGETS.map(([x, y]) => ({ x, y })); },
+  init() { this.targets = TARGETS.map(([x, y], i) => ({ x, y, kind: i % 2 })); },
   velocity([px, py]) { return [(SLING[0] - px) * POWER, (SLING[1] - py) * POWER]; },
   aim(x, y) {
     const dx = x - SLING[0], dy = y - SLING[1], k = Math.min(1, MAX / (Math.hypot(dx, dy) || 1));
@@ -45,24 +50,20 @@ window.Game = {
     return { type: 'drag', path: [SLING, [x, y]] };
   },
   draw(g) {
-    for (let i = 0; i < 40; i++) { g.fillStyle = `rgba(255,255,255,${0.25 + 0.25 * Math.sin(R.t * 2 + i)})`; g.fillRect(R.left + (i * 137.5) % (R.right - R.left), 330 + (i * 61) % 130, 2.5, 2.5); }
-    g.fillStyle = '#4a3f8f'; g.beginPath(); g.ellipse(180, 690, Math.max(420, R.right), 150, 0, 0, 7); g.fill(); g.fillRect(R.left, 660, R.right - R.left, Math.max(0, R.bottom - 660));
-    g.fillStyle = '#3b3277'; [[60, 590, 26], [300, 600, 34], [250, 570, 12]].forEach(([x, y, r]) => { g.beginPath(); g.ellipse(x, y, r, r * 0.4, 0, 0, 7); g.fill(); });
-    this.targets.forEach((t, i) => sprite(g, UFO, t.x, t.y + Math.sin(R.t * 2 + i) * 3, 80));
+    scene(g, '#6a5cf0');
+    this.targets.forEach((t, i) => sprite(g, UFOS[t.kind], t.x, t.y + Math.sin(R.t * 2 + i) * 3, 84));
     const p = this.pull ?? SLING;
-    const band = (x) => { g.strokeStyle = '#c9c4ff'; g.lineWidth = 7; g.beginPath(); g.moveTo(x, SLING[1] - 6); g.lineTo(...p); g.stroke(); };
-    g.lineCap = 'round'; g.strokeStyle = '#8d86d8'; g.lineWidth = 14;
-    g.beginPath(); g.moveTo(180, 610); g.lineTo(180, 550); g.moveTo(148, 494); g.quadraticCurveTo(150, 550, 180, 552); g.quadraticCurveTo(210, 550, 212, 494); g.stroke();
-    band(212);
-    if (!this.ball) sprite(g, PLANET, p[0], p[1], 42);
-    band(148);
+    const band = (x) => { g.strokeStyle = '#ff6f91'; g.lineWidth = 7; g.beginPath(); g.moveTo(x, SLING[1] - 6); g.lineTo(...p); g.stroke(); };
+    g.lineCap = 'round'; sprite(g, SHOT, 180, 542, 96);
+    band(148); band(212);
+    if (!this.ball) sprite(g, PLANET, p[0], p[1], 46);
     if (this.pull) {
       const [vx, vy] = this.velocity(this.pull);
       for (let i = 1; i < 14; i++) { const t = i * 0.055; g.fillStyle = `rgba(255,255,255,${1 - i / 15})`; g.beginPath(); g.arc(p[0] + vx * t, p[1] + vy * t + G * t * t / 2, 5 - i * 0.2, 0, 7); g.fill(); }
     }
     if (this.ball) {
       this.ball.trail.forEach(([x, y], i) => { g.fillStyle = `rgba(255,183,3,${i / 30})`; g.beginPath(); g.arc(x, y, 6 + i, 0, 7); g.fill(); });
-      sprite(g, PLANET, this.ball.x, this.ball.y, 42);
+      sprite(g, PLANET, this.ball.x, this.ball.y, 46);
     }
   },
 };

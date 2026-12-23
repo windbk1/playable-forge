@@ -76,7 +76,7 @@ export interface PlayableSpec {
   tutorial: string;
   winAfterActions: number;
   maxSeconds: number;
-  endCard: { title: string; lose?: string; cta: string };
+  endCard: { title: string; lose?: string; cta: string; overlay?: string };
   mute?: boolean;
 }
 export interface Crop {

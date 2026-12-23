@@ -111,7 +111,7 @@
   R.ctaRect = () => ({ x: 60, y: 390, w: 240, h: 68 });
   function endCard() {
     const k = Math.min(1, (R.t - endedAt) / 0.35), pop = 1 + 0.25 * Math.sin(k * Math.PI);
-    g.fillStyle = `rgba(8,8,24,${0.78 * k})`; g.fillRect(R.left, R.top, R.right - R.left, R.bottom - R.top);
+    g.globalAlpha = (S.endCard.overlay ? 0.6 : 0.78) * k; g.fillStyle = S.endCard.overlay ?? '#080818'; g.fillRect(R.left, R.top, R.right - R.left, R.bottom - R.top); g.globalAlpha = 1;
     g.save(); g.translate(180, 215); g.scale(k * pop, k * pop);
     [-1, 0, 1].forEach((i) => R.star(i * 70, i ? 8 : -12, i ? 26 : 36, R.won ? '#ffc93c' : '#56607a', i * 0.2));
     R.fitText(R.won ? S.endCard.title : S.endCard.lose ?? S.endCard.title, 0, 90, 38, 320, '#ffffff'); g.restore();

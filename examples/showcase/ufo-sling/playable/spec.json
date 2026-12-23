@@ -4,8 +4,8 @@
   "orientation": "portrait",
   "storeUrl": "https://example.com/app",
   "palette": {
-    "bg": "#1d2154",
-    "primary": "#ffd84d",
+    "bg": "#7cc8ff",
+    "primary": "#ffd23f",
     "text": "#ffffff"
   },
   "tutorial": "Pull back, then let go!",
@@ -14,6 +14,7 @@
   "endCard": {
     "title": "Sky is clear!",
     "lose": "They got away!",
-    "cta": "PLAY NOW"
+    "cta": "PLAY NOW",
+    "overlay": "#6a5cf0"
   }
 }

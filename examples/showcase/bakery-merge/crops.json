@@ -1,7 +1,7 @@
 [
-  {"name": "cookie", "frame": 1, "box": [21, 156, 54, 54], "background": "remove"},
+  {"name": "cookie", "frame": 1, "box": [20, 353, 56, 56], "background": "remove"},
   {"name": "donut", "frame": 1, "box": [20, 287, 56, 56], "background": "remove"},
-  {"name": "cupcake", "frame": 1, "box": [284, 284, 56, 60], "background": "remove"},
-  {"name": "cake", "frame": 1, "box": [85, 219, 58, 57], "background": "remove"},
-  {"name": "crown", "frame": 1, "box": [149, 288, 62, 54], "background": "remove"}
+  {"name": "cupcake", "frame": 1, "box": [284, 287, 56, 56], "background": "remove"},
+  {"name": "cake", "frame": 1, "box": [86, 221, 56, 56], "background": "remove"},
+  {"name": "crown", "frame": 1, "box": [152, 287, 56, 56], "background": "remove"}
 ]

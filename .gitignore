@@ -4,3 +4,5 @@ playable-report
 _site
 .DS_Store
 docs/agents/
+.env
+.env.*

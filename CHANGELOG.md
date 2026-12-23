@@ -12,6 +12,7 @@ Format: [Keep a Changelog](https://keepachangelog.com), versioning: [SemVer](htt
 - `video --crops`: sprites cut from the video, with background removal. The palette is read from the video into `spec.json`.
 - `audio` command, `--target-size`, `--max-image`, `--orientation`.
 - `playable-forge/core`: the packager without Node imports, and a demo site that uses it.
+- `endCard.overlay` in `spec.json`: colour behind the end card.
 - Showcase: three gameplay videos turned into playables.
 
 ### Changed

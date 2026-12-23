@@ -1,8 +1,13 @@
 // sort template with the sprites cut from gameplay.mp4 (see crops.json).
 const load = (src) => Object.assign(new Image(), { src });
-const ART = { R: load('art/red.png'), G: load('art/green.png'), B: load('art/purple.png'), Y: load('art/yellow.png') };
-const TUBES = ['RYBR', 'BRYB', 'YBRY', '', ''];
-const COLOR = { R: '#ff5d5d', G: '#49c46a', B: '#8a63f0', Y: '#ffb52e' };
+const ART = { R: load('art/red.png'), Y: load('art/yellow.png'), V: load('art/purple.png'), B: load('art/blue.png') }, BG = load('art/bg.jpg');
+const scene = (g, hud) => {
+  const w = R.right - R.left, h = R.bottom - R.top, k = Math.max(w / BG.width, h / BG.height);
+  g.drawImage(BG, R.left + (w - BG.width * k) / 2, R.bottom - BG.height * k, BG.width * k, BG.height * k);
+  if (!R.ended) R.box(14, 8, 332, 66, 24, hud, 5);
+};
+const TUBES = ['RYVR', 'VRYV', 'YVRY', '', ''];
+const COLOR = { R: '#ff5d5d', B: '#2fb5f0', V: '#9a5cf0', Y: '#ffc52e' };
 const CAP = 4, R0 = 21, GAP = 64, X = (i) => 180 + (i - (TUBES.length - 1) / 2) * GAP, BASE = 470;
 const ballY = (n) => BASE - 26 - n * (R0 * 2 + 1);
 const run = (t) => { let n = 0; while (n < t.length && t[t.length - 1 - n] === t[t.length - 1]) n++; return n; };
@@ -51,10 +56,11 @@ window.Game = {
     return { type: 'tap', x: X(i), y: 400 };
   },
   draw(g) {
+    scene(g, '#1487c9');
     for (let i = 0; i < 14; i++) { const x = (i * 97) % 360, y = 640 - ((R.t * (18 + i * 3) + i * 71) % 560); g.strokeStyle = 'rgba(255,255,255,.25)'; g.lineWidth = 2; g.beginPath(); g.arc(x, y, 3 + i % 4 * 2, 0, 7); g.stroke(); }
     this.tubes.forEach((t, i) => {
       const x = X(i);
-      g.fillStyle = '#bfeaf5'; g.strokeStyle = done(t) ? R.spec.palette.primary : '#ffffff'; g.lineWidth = 4;
+      g.fillStyle = '#f1fcff'; g.strokeStyle = done(t) ? R.spec.palette.primary : '#86d9f0'; g.lineWidth = 4;
       g.beginPath(); g.roundRect(x - 27, 270, 54, BASE - 270, [8, 8, 27, 27]); g.fill(); g.stroke();
       [...t].forEach((c, n) => {
         const f = this.fly.find((q) => q.tube === i && q.slot === n), lift = i === this.sel && n >= t.length - run(t) ? 34 : 0;
