@@ -52,5 +52,7 @@
     if (R.ended) endCard();
     requestAnimationFrame(frame);
   }
-  P.onReady(() => { if (started) return; started = true; Game.init(); requestAnimationFrame((n) => { last = n; frame(n); }); });
+  // game.js loads after this file; MRAID may already be ready, so wait for the DOM before starting.
+  const start = () => P.onReady(() => { if (started) return; started = true; Game.init(); requestAnimationFrame((n) => { last = n; frame(n); }); });
+  document.readyState === 'loading' ? addEventListener('DOMContentLoaded', start) : start();
 })();

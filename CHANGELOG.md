@@ -1,6 +1,10 @@
 # Changelog
 Format: [Keep a Changelog](https://keepachangelog.com), versioning: [SemVer](https://semver.org).
 
+## [Unreleased]
+### Fixed
+- `basic` template crashed on MRAID networks: start waits for the DOM so `game.js` is loaded first.
+
 ## [0.2.0] - 2026-12-23
 ### Added
 - `video` command: frames, contact sheet, `video.json` and `spec.json` from a gameplay video (ffmpeg).
