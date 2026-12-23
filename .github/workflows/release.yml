@@ -14,7 +14,8 @@ jobs:
         with: { node-version: 22, registry-url: 'https://registry.npmjs.org' }
       - run: sudo apt-get update -q && sudo apt-get install -yq ffmpeg
       - run: npm test
-      - run: npm publish --provenance --access public
+      - name: publish (skipped if this version is already on npm)
+        run: npm view "playable-forge@${GITHUB_REF_NAME#v}" version >/dev/null 2>&1 || npm publish --provenance --access public
         env: { NODE_AUTH_TOKEN: '${{ secrets.NPM_TOKEN }}' }
-      - run: gh release create "$GITHUB_REF_NAME" --generate-notes
+      - run: gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --generate-notes
         env: { GH_TOKEN: '${{ github.token }}' }
