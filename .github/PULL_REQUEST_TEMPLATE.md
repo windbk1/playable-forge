@@ -1,0 +1,4 @@
+- [ ] `npm test` passes
+- [ ] Test added/updated
+- [ ] `CHANGELOG.md` updated under Unreleased
+- [ ] Docs updated (`docs/`) if behavior changed

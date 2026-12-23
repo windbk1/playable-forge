@@ -7,19 +7,26 @@
     "playable-forge": "bin/cli.js"
   },
   "main": "src/index.js",
-  "exports": "./src/index.js",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "default": "./src/index.js"
+    }
+  },
   "files": [
     "bin",
     "src",
     "templates",
     "skills",
+    "types",
     "AGENTS.md"
   ],
   "engines": {
     "node": ">=18"
   },
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "prepublishOnly": "npm test"
   },
   "keywords": [
     "playable",
@@ -42,5 +49,11 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/windbk1/playable-forge.git"
+  },
+  "types": "types/index.d.ts",
+  "author": "windbk1",
+  "homepage": "https://github.com/windbk1/playable-forge#readme",
+  "bugs": {
+    "url": "https://github.com/windbk1/playable-forge/issues"
   }
 }

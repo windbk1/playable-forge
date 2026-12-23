@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { inlineBuild, build, crc32 } from './_imports.js';
+import { inlineBuild, build } from '../src/index.js';
+import { crc32 } from '../src/zip.js';
 
 const fixture = new URL('./fixture/', import.meta.url).pathname;
 
