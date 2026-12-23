@@ -19,3 +19,5 @@ export function build({ input, outDir, networks = Object.keys(NETWORKS), entry =
     return { network: key, file, bytes: data.length, maxBytes: n.maxBytes, ok: data.length <= n.maxBytes };
   });
 }
+export { analyzeVideo, probe, specSkeleton } from './video.js';
+export { initPlayable, writeSpec } from './init.js';

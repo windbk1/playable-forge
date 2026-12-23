@@ -1,15 +1,46 @@
 {
   "name": "playable-forge",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Package any HTML5 game build into playable ads for AppLovin, Unity Ads, ironSource, Mintegral, Google Ads and Meta: single-file inlining, network shims, size checks, zips. Zero dependencies.",
   "type": "module",
-  "bin": { "playable-forge": "bin/cli.js" },
+  "bin": {
+    "playable-forge": "bin/cli.js"
+  },
   "main": "src/index.js",
   "exports": "./src/index.js",
-  "files": ["bin", "src"],
-  "engines": { "node": ">=18" },
-  "scripts": { "test": "node --test" },
-  "keywords": ["playable", "playable-ads", "mraid", "applovin", "unity-ads", "ironsource", "mintegral", "google-ads", "meta", "html5", "gamedev"],
+  "files": [
+    "bin",
+    "src",
+    "templates",
+    "skills",
+    "AGENTS.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "playable",
+    "playable-ads",
+    "mraid",
+    "applovin",
+    "unity-ads",
+    "ironsource",
+    "mintegral",
+    "google-ads",
+    "meta",
+    "html5",
+    "gamedev",
+    "ai",
+    "video",
+    "ffmpeg",
+    "claude"
+  ],
   "license": "MIT",
-  "repository": { "type": "git", "url": "git+https://github.com/windbk1/playable-forge.git" }
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/windbk1/playable-forge.git"
+  }
 }
