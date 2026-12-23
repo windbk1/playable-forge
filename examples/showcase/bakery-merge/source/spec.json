@@ -1,0 +1,19 @@
+{
+  "template": "merge",
+  "title": "Bakery Merge",
+  "orientation": "portrait",
+  "storeUrl": "https://example.com/app",
+  "palette": {
+    "bg": "#8fd0c4",
+    "primary": "#ff7a59",
+    "text": "#5a2d16"
+  },
+  "tutorial": "Match the pastries",
+  "winAfterActions": 9,
+  "maxSeconds": 60,
+  "endCard": {
+    "title": "Level complete!",
+    "lose": "Try again",
+    "cta": "NEXT"
+  }
+}

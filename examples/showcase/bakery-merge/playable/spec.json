@@ -1,0 +1,19 @@
+{
+  "template": "merge",
+  "title": "Bakery Merge",
+  "orientation": "portrait",
+  "storeUrl": "https://example.com/app",
+  "palette": {
+    "bg": "#8fd0c4",
+    "primary": "#ff7a59",
+    "text": "#5a2d16"
+  },
+  "tutorial": "Drag to merge!",
+  "winAfterActions": 4,
+  "maxSeconds": 30,
+  "endCard": {
+    "title": "Crown baked!",
+    "lose": "Almost baked!",
+    "cta": "PLAY NOW"
+  }
+}

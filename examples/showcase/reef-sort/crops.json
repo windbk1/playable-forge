@@ -1,0 +1,6 @@
+[
+  {"name": "red", "frame": 1, "box": [186, 294, 46, 40], "background": "remove"},
+  {"name": "yellow", "frame": 1, "box": [186, 337, 46, 40], "background": "remove"},
+  {"name": "purple", "frame": 1, "box": [186, 380, 46, 40], "background": "remove"},
+  {"name": "green", "frame": 1, "box": [186, 423, 46, 40], "background": "remove"}
+]

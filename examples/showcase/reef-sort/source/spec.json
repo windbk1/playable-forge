@@ -1,0 +1,19 @@
+{
+  "template": "sort",
+  "title": "Level 24",
+  "orientation": "portrait",
+  "storeUrl": "https://example.com/app",
+  "palette": {
+    "bg": "#1673a5",
+    "primary": "#ffd23f",
+    "text": "#ffffff"
+  },
+  "tutorial": "Sort the fish",
+  "winAfterActions": 4,
+  "maxSeconds": 60,
+  "endCard": {
+    "title": "Reef cleared!",
+    "lose": "Try again",
+    "cta": "NEXT"
+  }
+}

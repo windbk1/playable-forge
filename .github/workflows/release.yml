@@ -13,7 +13,9 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, registry-url: 'https://registry.npmjs.org' }
       - run: sudo apt-get update -q && sudo apt-get install -yq ffmpeg
+      - run: npx --yes @puppeteer/browsers install chrome-headless-shell@stable --path ~/.cache/chrome-headless-shell
       - run: npm test
+        env: { PF_REQUIRE_CHROME: 1 }
       - name: publish (skipped if this version is already on npm)
         run: npm view "playable-forge@${GITHUB_REF_NAME#v}" version >/dev/null 2>&1 || npm publish --provenance --access public
         env: { NODE_AUTH_TOKEN: '${{ secrets.NPM_TOKEN }}' }

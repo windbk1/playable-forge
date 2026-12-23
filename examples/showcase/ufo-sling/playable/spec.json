@@ -1,0 +1,19 @@
+{
+  "template": "aim",
+  "title": "UFO Sling",
+  "orientation": "portrait",
+  "storeUrl": "https://example.com/app",
+  "palette": {
+    "bg": "#1d2154",
+    "primary": "#ffd84d",
+    "text": "#ffffff"
+  },
+  "tutorial": "Pull back, then let go!",
+  "winAfterActions": 4,
+  "maxSeconds": 30,
+  "endCard": {
+    "title": "Sky is clear!",
+    "lose": "They got away!",
+    "cta": "PLAY NOW"
+  }
+}

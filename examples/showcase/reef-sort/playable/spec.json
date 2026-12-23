@@ -1,0 +1,19 @@
+{
+  "template": "sort",
+  "title": "Reef Sort",
+  "orientation": "portrait",
+  "storeUrl": "https://example.com/app",
+  "palette": {
+    "bg": "#1673a5",
+    "primary": "#ffd23f",
+    "text": "#ffffff"
+  },
+  "tutorial": "Tap a tank, then another!",
+  "winAfterActions": 3,
+  "maxSeconds": 45,
+  "endCard": {
+    "title": "Reef cleared!",
+    "lose": "So close!",
+    "cta": "PLAY NOW"
+  }
+}

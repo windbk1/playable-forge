@@ -19,7 +19,7 @@ test('inlines scripts, styles and assets', () => {
 test('builds every network within size limits', () => {
   const out = fs.mkdtempSync(path.join(os.tmpdir(), 'pf-'));
   const res = build({ input: fixture, outDir: out, storeUrl: "https://x.y/app?id='1'" });
-  assert.equal(res.length, 6);
+  assert.equal(res.length, 11);
   for (const r of res) assert.ok(r.ok && fs.existsSync(r.file));
   const meta = fs.readFileSync(res.find((r) => r.network === 'meta').file, 'utf8');
   assert.ok(meta.includes('FbPlayableAd.onCTAClick'));

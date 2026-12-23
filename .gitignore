@@ -1,3 +1,6 @@
 node_modules
 playables
+playable-report
+_site
 .DS_Store
+docs/agents/

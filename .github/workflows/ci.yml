@@ -9,4 +9,6 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: '${{ matrix.node }}' }
       - run: sudo apt-get update -q && sudo apt-get install -yq ffmpeg
+      - run: npx --yes @puppeteer/browsers install chrome-headless-shell@stable --path ~/.cache/chrome-headless-shell
       - run: npm test
+        env: { PF_REQUIRE_CHROME: 1 }

@@ -1,20 +1,40 @@
 # Node API
 
 ```js
-import { build, inlineBuild, applyNetwork, NETWORKS, zip, analyzeVideo, initPlayable } from 'playable-forge';
+import { build, testPlayables } from 'playable-forge';
+
+build({ input: 'dist', outDir: 'playables', storeUrl: 'https://…' });
+const report = await testPlayables('playables');
+if (!report.ok) process.exit(2);
 ```
 
-| function | returns |
+| function | |
 |---|---|
-| `build({ input, outDir, networks?, entry?, storeUrl?, name? })` | `[{ network, file, bytes, maxBytes, ok }]` |
-| `inlineBuild(dir, entry = 'index.html')` | single self-contained HTML string |
-| `applyNetwork(html, networkKey, { storeUrl? })` | HTML with the network's tags + `Playable` shim |
-| `zip([{ name, data: Buffer }])` | `Buffer` (stored, uncompressed zip) |
-| `analyzeVideo(file, outDir, { frames?, width? })` | video info; writes frames, sheet, `video.json`, `spec.json` |
-| `initPlayable(dir, { template?, spec? })` | `dir` |
-| `NETWORKS` | `{ [key]: { label, maxBytes, format: 'html'\|'zip', head, shim } }` |
+| `build({ input, outDir, networks?, entry?, storeUrl?, name?, orientation?, targetBytes?, maxImage? })` | package a folder. Returns `[{ network, file, bytes, maxBytes, issues, ok }]` |
+| `validatePlayables(target, { network? })` | static checks on finished files (async) |
+| `testPlayables(target, options?)` | play finished files in Chrome, write a report (async) |
+| `validate({ files, bytes, format }, network)` | static checks on a package in memory |
+| `initPlayable(dir, { template?, spec? })`, `listTemplates()`, `writeSpec(dir, spec)` | start from a template |
+| `analyzeVideo(file, outDir, { frames?, width? })`, `probe(file)`, `specSkeleton(info)` | read a video |
+| `cropSprites(outDir, crops)` | cut sprites, after `analyzeVideo` |
+| `removeBackground`, `dropSpecks`, `maskCircle`, `trim`, `palette`, `encodePng` | work on `{ data, width, height }` RGBA images |
+| `optimizeToSize(dir, entry?, { targetBytes?, maxImage? })`, `createOptimizer(options?)`, `trimAudio(input, output, options?)` | shrink media |
+| `inlineBuild(dir, entry?)`, `applyNetwork(html, network, { storeUrl? })`, `zip(entries)`, `unzip(bytes)` | the building blocks |
+| `NETWORKS` | every network's limits, shim and spec link |
 
 Full types: [`types/index.d.ts`](../types/index.d.ts).
+
+## In the browser
+`playable-forge/core` has no Node imports. The [demo site](../site) runs on it.
+```js
+import { inlineFiles, pack } from 'playable-forge/core';
+
+const html = inlineFiles(new Map([['index.html', bytes]]));   // path → Uint8Array
+const { data, issues, ok } = pack(html, 'applovin', { storeUrl });
+```
+
+## Stability
+From 1.0, semver covers everything on this page, the [CLI](cli.md) options and exit codes, the `Playable` object, `PlayableTest`, and the [template contract](templates.md). Not covered: network limits and shims, which follow the networks and may change in a minor release, wording of messages, and files under `src/` imported directly.
 
 ## How inlining works
 - `<script src>` and `<link rel="stylesheet">` pointing at local files are replaced by inline tags; remote URLs are left alone.

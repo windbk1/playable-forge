@@ -1,19 +1,25 @@
-// Replace this file with the video's core mechanic. Call R.action() per successful action.
+// Tap the targets. Replace with the video's core mechanic; call R.action() per success.
 window.Game = {
   stars: [],
   init() { for (let i = 0; i < 3; i++) this.spawn(); },
-  spawn() { this.stars.push({ x: R.w * (0.15 + Math.random() * 0.7), y: R.h * (0.2 + Math.random() * 0.5), r: 34, pop: 0 }); },
-  update(dt) { for (const s of this.stars) s.pop = Math.max(0, s.pop - dt * 4); },
-  tap(x, y) {
-    const i = this.stars.findIndex((s) => Math.hypot(s.x - x, s.y - y) < s.r * 1.4);
-    if (i < 0) return;
-    this.stars.splice(i, 1); this.spawn(); R.action();
+  spawn() {
+    let x, y;
+    do { x = 60 + Math.random() * 240; y = 140 + Math.random() * 400; } while (this.stars.some((s) => Math.hypot(s.x - x, s.y - y) < 95));
+    this.stars.push({ x, y, age: 0 });
   },
-  draw(g) {
-    R.text(`${R.actions} / ${R.spec.winAfterActions}`, R.w / 2, 60, 32);
+  update(dt) { for (const s of this.stars) s.age += dt; },
+  tap(x, y) {
+    const i = this.stars.findIndex((s) => Math.hypot(s.x - x, s.y - y) < 52);
+    if (i < 0) return R.sfx('miss');
+    const [s] = this.stars.splice(i, 1);
+    R.burst(s.x, s.y, '#ffe066'); R.sfx('good'); this.spawn(); R.action();
+  },
+  hint() { const s = this.stars[0]; return { type: 'tap', x: s.x, y: s.y }; },
+  draw() {
     for (const s of this.stars) {
-      g.font = `${s.r * 2}px sans-serif`; g.textAlign = 'center'; g.fillText('⭐', s.x, s.y + s.r * 0.7);
+      const k = Math.min(1, s.age * 5), r = 36 * k * (1 + 0.05 * Math.sin(R.t * 4 + s.x));
+      R.star(s.x, s.y + 5, r, '#b36b00', Math.sin(R.t * 2 + s.y) * 0.15);
+      R.star(s.x, s.y, r, '#ffc93c', Math.sin(R.t * 2 + s.y) * 0.15);
     }
-    if (R.tutorial) { R.text(R.spec.tutorial, R.w / 2, R.h * 0.85, 28); R.hand(this.stars[0].x, this.stars[0].y); }
   },
 };

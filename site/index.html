@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>playable-forge: package a playable ad in your browser</title>
+<meta name="description" content="Drop an HTML5 build, get a checked playable for 11 ad networks. Nothing is uploaded.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header>
+  <h1>playable-forge</h1>
+  <p>Drop an HTML5 build. Get one checked file per ad network. Your files never leave this page.</p>
+  <nav><a href="https://github.com/windbk1/playable-forge">GitHub</a> <a href="https://www.npmjs.com/package/playable-forge">npm</a></nav>
+</header>
+<main>
+  <section>
+    <h2>1. Your build</h2>
+    <div id="drop">
+      <p>Drop a <b>.zip</b> or a single <b>.html</b> here</p>
+      <label class="button">Choose file<input id="file" type="file" accept=".zip,.html"></label>
+      <label class="button">Choose folder<input id="folder" type="file" webkitdirectory></label>
+    </div>
+    <p>No build at hand? Try a sample: <span id="samples"></span></p>
+    <p id="status" role="status">Nothing loaded yet.</p>
+  </section>
+  <section>
+    <h2>2. Options</h2>
+    <label>Store URL <input id="store" type="url" placeholder="https://play.google.com/store/apps/details?id=…"></label>
+    <label>Orientation <select id="orientation"><option>both</option><option>portrait</option><option>landscape</option></select></label>
+  </section>
+  <section>
+    <h2>3. Playables</h2>
+    <button id="all" disabled>Download all (.zip)</button>
+    <div class="scroll"><table><thead><tr><th>Network</th><th>Size</th><th>Limit</th><th>Checks</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+    <p class="note">These are static checks. To have every file played in a real browser, run <code>npx playable-forge test</code>. Always confirm with the network's own preview tool before a campaign.</p>
+  </section>
+  <section>
+    <h2>Made from gameplay videos</h2>
+    <p>Three playables built from a video with this tool. Play them here.</p>
+    <div id="showcase"></div>
+  </section>
+</main>
+</body>
+</html>

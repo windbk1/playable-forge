@@ -11,8 +11,9 @@ node bin/cli.js examples/hello -o /tmp/out
 
 ## Good first contributions
 - **Network spec updates**: a limit or CTA API changed? Update `src/networks.js` and `docs/networks.md`, and link the network's doc.
-- **New network**: TikTok/Pangle, Vungle/Liftoff, Moloco, Snap… (see `docs/networks.md#adding-a-network`).
-- **New template**: drag, swipe, merge, sort, aim, connect, runner. A template is a folder in `templates/` with the same `runtime.js` contract.
+- **Unverified networks**: do you have the official spec for one marked unverified in `docs/networks.md`? Link it and correct the row.
+- **New network** (see `docs/networks.md#adding-a-network`).
+- **New template**: a folder in `templates/` with `game.js` and `spec.js`. The contract is in `docs/templates.md`; it needs a working `hint()` so the auto-test can finish it.
 - Bug reports with a minimal build folder that fails to inline.
 
 ## Rules

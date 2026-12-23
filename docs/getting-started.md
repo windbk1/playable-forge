@@ -1,6 +1,6 @@
 # Getting started
 
-Requirements: Node 18+. `ffmpeg` only for the `video` command.
+Requirements: Node 18+. `ffmpeg` only for `video` and `audio`, Chrome only for `test`.
 
 ```bash
 npm i -D playable-forge        # or run with npx
@@ -10,7 +10,12 @@ npm i -D playable-forge        # or run with npx
 ```bash
 npx playable-forge ./dist -s "https://apps.apple.com/app/id123"
 ```
-Produces one file per network in `./playables` and exits with code 2 if any is over that network's size limit.
+Produces one file per network in `./playables` and exits with code 2 if any breaks that network's [rules](networks.md#static-rules).
+
+Then play them all automatically:
+```bash
+npx playable-forge test playables     # screenshots in playable-report/report.html
+```
 
 ## 2. Wire the CTA in your game
 ```js
@@ -25,10 +30,12 @@ window.Playable ??= { cta(){}, gameEnd(){}, onReady(f){ addEventListener('load',
 
 ## 3. Start from a template instead
 ```bash
-npx playable-forge init my-playable
+npx playable-forge init my-playable --template merge
 npx serve my-playable          # play it
 npx playable-forge my-playable
 ```
+
+Eight mechanics to choose from: [templates.md](templates.md).
 
 ## 4. From a gameplay video, with an AI agent
 See [video-to-playable.md](video-to-playable.md).

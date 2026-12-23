@@ -1,6 +1,4 @@
-import fs from 'node:fs';
-import path from 'node:path';
-
+// Browser-safe inliner: no fs, no Buffer required.
 const MIME = {
   '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.gif': 'image/gif',
   '.webp': 'image/webp', '.svg': 'image/svg+xml', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg',
@@ -11,19 +9,17 @@ const MIME = {
 };
 const TEXT = new Set(['.html', '.htm', '.js', '.mjs', '.css']);
 
-function walk(dir, base = dir, out = []) {
-  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
-    const p = path.join(dir, e.name);
-    if (e.isDirectory()) walk(p, base, out);
-    else out.push(path.relative(base, p).split(path.sep).join('/'));
-  }
-  return out;
+export const extname = (f) => /\.[^./]+$/.exec(f)?.[0].toLowerCase() ?? '';
+
+function base64(bytes) {
+  if (globalThis.Buffer) return Buffer.from(bytes.buffer, bytes.byteOffset, bytes.byteLength).toString('base64');
+  let s = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  return btoa(s);
 }
 
-export function dataUri(file) {
-  const ext = path.extname(file).toLowerCase();
-  const mime = MIME[ext] ?? 'application/octet-stream';
-  return `data:${mime};base64,${fs.readFileSync(file).toString('base64')}`;
+export function dataUri(name, bytes, mime = MIME[extname(name)] ?? 'application/octet-stream') {
+  return `data:${mime};base64,${base64(bytes)}`;
 }
 
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -39,16 +35,18 @@ function inlineAssets(text, assets) {
   return text;
 }
 
-/** Turn a build folder (entry html + js/css/assets) into one self-contained HTML string. */
-export function inlineBuild(dir, entry = 'index.html') {
-  const files = walk(dir);
-  if (!files.includes(entry)) throw new Error(`entry "${entry}" not found in ${dir}`);
-  const assets = files
-    .filter((f) => !TEXT.has(path.extname(f).toLowerCase()))
+/**
+ * Turn a build (Map of path -> bytes) into one self-contained HTML string.
+ * optimize(path, bytes) may return { bytes, mime } to replace an asset, or nothing to keep it.
+ */
+export function inlineFiles(files, entry = 'index.html', { optimize } = {}) {
+  if (!files.has(entry)) throw new Error(`entry "${entry}" not found`);
+  const assets = [...files.keys()]
+    .filter((f) => !TEXT.has(extname(f)))
     .sort((a, b) => b.length - a.length) // longest first so "a/b.png" wins over "b.png"
-    .map((f) => [f, dataUri(path.join(dir, f))]);
-  const read = (rel) => fs.readFileSync(path.join(dir, rel), 'utf8');
-  const exists = (rel) => files.includes(rel);
+    .map((f) => { const o = optimize?.(f, files.get(f)); return [f, dataUri(f, o?.bytes ?? files.get(f), o?.mime)]; });
+  const read = (rel) => new TextDecoder().decode(files.get(rel));
+  const exists = (rel) => files.has(rel);
   const strip = (src) => src.replace(/^\.\//, '').split(/[?#]/)[0];
 
   let html = read(entry);

@@ -1,7 +1,7 @@
 {
   "name": "playable-forge",
   "version": "0.2.0",
-  "description": "Package any HTML5 game build into playable ads for AppLovin, Unity Ads, ironSource, Mintegral, Google Ads and Meta: single-file inlining, network shims, size checks, zips. Zero dependencies.",
+  "description": "Turn any HTML5 game, or a gameplay video, into playable ads for 11 ad networks: game templates, single-file inlining, network shims, rule checks and headless auto-testing. Zero dependencies.",
   "type": "module",
   "bin": {
     "playable-forge": "bin/cli.js"
@@ -11,6 +11,10 @@
     ".": {
       "types": "./types/index.d.ts",
       "default": "./src/index.js"
+    },
+    "./core": {
+      "types": "./types/core.d.ts",
+      "default": "./src/core.js"
     }
   },
   "files": [
@@ -43,7 +47,14 @@
     "ai",
     "video",
     "ffmpeg",
-    "claude"
+    "claude",
+    "tiktok",
+    "pangle",
+    "liftoff",
+    "vungle",
+    "moloco",
+    "html5-games",
+    "game-template"
   ],
   "license": "MIT",
   "repository": {

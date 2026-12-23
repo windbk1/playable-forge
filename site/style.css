@@ -1,0 +1,27 @@
+:root { color-scheme: light dark; --bg: #f6f7fb; --card: #fff; --ink: #1b1f33; --soft: #5b6178; --line: #dfe2ec; --brand: #3a4fd8; --ok: #147a42; --bad: #b3261e; --warn: #8a5a00; }
+@media (prefers-color-scheme: dark) { :root { --bg: #12141f; --card: #1c1f2e; --ink: #eceef8; --soft: #a4a9c0; --line: #30344a; --brand: #97a5ff; --ok: #63d596; --bad: #ff9a92; --warn: #f0c060; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, sans-serif; }
+header, main { max-width: 860px; margin: auto; padding: 24px 16px; }
+header { padding-bottom: 0; }
+h1 { margin: 0; } h2 { margin: 0 0 12px; font-size: 1.15rem; }
+a { color: var(--brand); } nav a { margin-right: 12px; }
+section { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; margin-bottom: 16px; }
+#drop { border: 2px dashed var(--line); border-radius: 10px; padding: 20px; text-align: center; }
+#drop.over { border-color: var(--brand); }
+#drop input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+button, .button { display: inline-block; margin: 2px; padding: 8px 14px; font: inherit; color: var(--brand); background: transparent; border: 1px solid var(--brand); border-radius: 8px; cursor: pointer; }
+button:disabled { opacity: .4; cursor: default; }
+.button:focus-within, button:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+section > label { display: block; margin-bottom: 10px; }
+input[type=url], select { display: block; width: 100%; padding: 8px; font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; }
+.scroll { overflow-x: auto; margin-top: 12px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 8px; text-align: left; border-top: 1px solid var(--line); vertical-align: top; }
+td:nth-child(2), td:nth-child(3) { white-space: nowrap; }
+.ok { color: var(--ok); } .error { color: var(--bad); } .warn { color: var(--warn); }
+.note { color: var(--soft); font-size: .9rem; }
+#showcase { display: flex; flex-wrap: wrap; gap: 16px; }
+figure { margin: 0; } figcaption { text-align: center; }
+iframe { width: 252px; height: 448px; border: 1px solid var(--line); border-radius: 10px; display: block; }
+@media (max-width: 520px) { section { padding: 16px 12px; } th, td { padding: 8px 4px; } th:nth-child(3), td:nth-child(3) { display: none; } }

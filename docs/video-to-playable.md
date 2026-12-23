@@ -11,10 +11,14 @@ playable-forge ships an agent skill ([`skills/video-to-playable/SKILL.md`](../sk
 ## Pipeline
 ```
 gameplay.mp4 ──video──▶ sheet.jpg + frames/ + spec.json (skeleton)
+             ──crops──▶ sprites/*.png
                          │ agent looks at sheet, fills spec
-spec.json ──init──▶ game/ (template) ── agent writes game.js ── test in browser
-game/ ──build──▶ playables/*.html|zip  (size-checked per network)
+spec.json ──init──▶ game/ (template) ── agent edits game.js, adds sprites
+game/ ──build──▶ playables/*.html|zip  (checked per network)
+playables/ ──test──▶ report.html (auto-played in Chrome, screenshots)
 ```
+
+Three finished runs, with videos and sources: [showcase.md](showcase.md).
 
 ## Why a contact sheet
 Vision models charge per image. The agent reads a whole 30 s video from one 4×3 tile image, and opens single frames only where it needs detail. That keeps the cost of a run down to a few cents.

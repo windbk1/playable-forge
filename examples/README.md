@@ -1,6 +1,6 @@
 # Examples
 
-Every example below is tested in headless Chrome against mocked network APIs, with all 6 network outputs checked. See [Results](#results).
+Every example is built for all 11 networks and played in headless Chrome by `playable-forge test`, against mocked ad APIs.
 
 ## 1. `hello`: package an existing build
 
@@ -32,42 +32,25 @@ Open `out/hello/playable-meta.html` straight from disk. The CSS, JS and SVG are 
 
 **Key point:** `index.html` stubs `Playable` for local dev with `window.Playable ??= {...}`. In packaged builds the network shim defines `Playable` first, so the stub is skipped.
 
-## 2. `templates/basic`: full tap game with tutorial and end card
-
-| Playing | End card |
-|---|---|
-| <img src="../docs/images/basic-play.png" width="210" alt="gameplay"> | <img src="../docs/images/basic-endcard.png" width="210" alt="end card"> |
+## 2. Templates: eight small games
 
 ```bash
-npx playable-forge init my-playable      # copy the template
+npx playable-forge init my-playable --template merge
 npx serve my-playable                    # play it locally
 npx playable-forge my-playable -s https://example.com/app
+npx playable-forge test playables        # auto-play every output
 ```
-- `spec.js`: title, colors, tutorial text, `winAfterActions: 5`, `maxSeconds: 25`, end card text
-- `game.js`: tap the stars. Each hit calls `R.action()`, and after 5 hits the end card shows
-- The **PLAY NOW** button calls `Playable.cta()`, which routes to the right API for each network
+Gallery and contract: [docs/templates.md](../docs/templates.md).
 
-Change the mechanic by editing only `game.js`. See [docs/templates.md](../docs/templates.md).
-
-## 3. From a gameplay video
-
-```bash
-npx playable-forge video gameplay.mp4 -o work      # frames + sheet.jpg + spec.json
-# fill work/spec.json (or let an AI agent do it, see docs/video-to-playable.md)
-npx playable-forge init work/game --spec work/spec.json
-npx playable-forge work/game -o work/out -s <store-url>
-```
+## 3. Showcase: gameplay video to playable
+Bakery Merge, Reef Sort and UFO Sling, each with its video, crops and finished playable: [docs/showcase.md](../docs/showcase.md).
 
 ## Results
-Each playable was opened at 390×844 with mocked `mraid`, `install`/`gameReady`/`gameEnd`, `ExitApi` and `FbPlayableAd`. The test then played it (5 taps for `basic`) and clicked the CTA:
+Tested 2026-12-23 in portrait and landscape:
 
-| network | hello CTA call | basic calls | console errors |
-|---|---|---|---|
-| AppLovin | `mraid.open` | `mraid.open` | 0 |
-| Unity Ads | `mraid.open` | `mraid.open` | 0 |
-| ironSource | `mraid.open` | `mraid.open` | 0 |
-| Mintegral | `gameReady`, `install` | `gameReady`, `gameEnd`, `install` | 0 |
-| Google Ads | `ExitApi.exit` | `ExitApi.exit` | 0 |
-| Meta | `FbPlayableAd.onCTAClick` | `FbPlayableAd.onCTAClick` | 0 |
+| | packages | passed |
+|---|---|---|
+| 8 templates | 88 | 88 |
+| 3 showcase playables | 33 | 33 |
 
-The only external request is `exitapi.js` in the Google build, which Google requires. This check becomes the `playable-forge test` command in [v0.4](../docs/roadmap.md).
+The tests in `test/` repeat a smaller set on every commit. None of these files has been run through the ad networks' own preview tools.
