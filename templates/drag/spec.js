@@ -4,9 +4,10 @@ window.SPEC = {
   "orientation": "portrait",
   "storeUrl": "",
   "palette": {
-    "bg": "#3b2a78",
+    "bg": "#ffc9a3",
     "primary": "#ffd23f",
-    "text": "#ffffff"
+    "text": "#ffffff",
+    "hud": "#ff7f6b"
   },
   "tutorial": "Drag shapes into place!",
   "winAfterActions": 5,
@@ -14,6 +15,7 @@ window.SPEC = {
   "endCard": {
     "title": "Perfect fit!",
     "lose": "So close!",
-    "cta": "PLAY NOW"
+    "cta": "PLAY NOW",
+    "overlay": "#ff7f6b"
   }
 };

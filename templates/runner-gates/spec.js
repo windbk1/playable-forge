@@ -4,9 +4,10 @@ window.SPEC = {
   "orientation": "portrait",
   "storeUrl": "",
   "palette": {
-    "bg": "#4a7fc1",
-    "primary": "#ffd166",
-    "text": "#ffffff"
+    "bg": "#7cc8ff",
+    "primary": "#ffd23f",
+    "text": "#ffffff",
+    "hud": "#3a8dff"
   },
   "tutorial": "Drag to steer!",
   "winAfterActions": 6,
@@ -14,6 +15,7 @@ window.SPEC = {
   "endCard": {
     "title": "Crowd wins!",
     "lose": "So close!",
-    "cta": "PLAY NOW"
+    "cta": "PLAY NOW",
+    "overlay": "#3a8dff"
   }
 };

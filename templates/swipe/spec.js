@@ -4,9 +4,10 @@ window.SPEC = {
   "orientation": "portrait",
   "storeUrl": "",
   "palette": {
-    "bg": "#0e6e6a",
-    "primary": "#ffb703",
-    "text": "#ffffff"
+    "bg": "#7fe3d4",
+    "primary": "#ffd23f",
+    "text": "#ffffff",
+    "hud": "#12b5a6"
   },
   "tutorial": "Swipe tiles along the arrow!",
   "winAfterActions": 9,
@@ -14,6 +15,7 @@ window.SPEC = {
   "endCard": {
     "title": "Board cleared!",
     "lose": "So close!",
-    "cta": "PLAY NOW"
+    "cta": "PLAY NOW",
+    "overlay": "#0fa3a3"
   }
 };

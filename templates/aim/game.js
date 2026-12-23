@@ -1,5 +1,7 @@
 // Slingshot: pull back, release, hit the targets. Edit TARGETS to change the level.
-const TARGETS = [[180, 190], [80, 230], [290, 250], [130, 130]];
+const load = (src) => Object.assign(new Image(), { src });
+const TARGET = load('art/target.webp'), BALL = load('art/ball.webp'), FRAME = load('art/slingshot.webp'), BG = load('art/bg.webp');
+const TARGETS = [[180, 150], [75, 215], [285, 215], [180, 270]];
 const SLING = [180, 500], G = 700, POWER = 9, MAX = 110, FLIGHT = 0.75;
 
 window.Game = {
@@ -42,26 +44,21 @@ window.Game = {
     return { type: 'drag', path: [SLING, [x, y]] };
   },
   draw(g) {
-    g.fillStyle = '#3f9b52'; g.beginPath(); g.ellipse(180, 690, Math.max(420, R.right), 150, 0, 0, 7); g.fill();
-    g.fillStyle = '#358446'; g.fillRect(R.left, 660, R.right - R.left, Math.max(0, R.bottom - 660));
-    this.targets.forEach((t, i) => {
-      const y = t.y + Math.sin(R.t * 2 + i) * 3;
-      ['#c81d25', '#ffffff', '#ff5d5d', '#ffffff', '#c81d25'].forEach((c, n) => { g.fillStyle = c; g.beginPath(); g.arc(t.x, y, 32 - n * 7, 0, 7); g.fill(); });
-    });
+    R.cover(BG);
+    this.targets.forEach((t, i) => R.sprite(TARGET, t.x, t.y + Math.sin(R.t * 2 + i) * 3, 72));
     const p = this.pull ?? SLING;
-    const band = (x) => { g.strokeStyle = '#7a2e0e'; g.lineWidth = 7; g.beginPath(); g.moveTo(x, SLING[1] - 6); g.lineTo(...p); g.stroke(); };
-    g.lineCap = 'round'; g.strokeStyle = '#8b5a2b'; g.lineWidth = 14;
-    g.beginPath(); g.moveTo(180, 610); g.lineTo(180, 550); g.moveTo(148, 494); g.quadraticCurveTo(150, 550, 180, 552); g.quadraticCurveTo(210, 550, 212, 494); g.stroke();
+    const band = (x) => { g.strokeStyle = '#ff6f91'; g.lineWidth = 7; g.beginPath(); g.moveTo(x, SLING[1] - 6); g.lineTo(...p); g.stroke(); };
+    g.lineCap = 'round'; R.sprite(FRAME, 180, 540, 94);
     band(212);
-    if (!this.ball) R.ball(p[0], p[1], 19, '#ffb703');
+    if (!this.ball) R.sprite(BALL, p[0], p[1], 44);
     band(148);
     if (this.pull) {
       const [vx, vy] = this.velocity(this.pull);
       for (let i = 1; i < 14; i++) { const t = i * 0.055; g.fillStyle = `rgba(255,255,255,${1 - i / 15})`; g.beginPath(); g.arc(p[0] + vx * t, p[1] + vy * t + G * t * t / 2, 5 - i * 0.2, 0, 7); g.fill(); }
     }
     if (this.ball) {
-      this.ball.trail.forEach(([x, y], i) => { g.fillStyle = `rgba(255,183,3,${i / 30})`; g.beginPath(); g.arc(x, y, 6 + i, 0, 7); g.fill(); });
-      R.ball(this.ball.x, this.ball.y, 19, '#ffb703');
+      this.ball.trail.forEach(([x, y], i) => { g.fillStyle = `rgba(255,255,255,${i / 20})`; g.beginPath(); g.arc(x, y, 6 + i, 0, 7); g.fill(); });
+      R.sprite(BALL, this.ball.x, this.ball.y, 44);
     }
   },
 };

@@ -1,12 +1,13 @@
-// Drag each piece onto its matching slot. Edit PIECES to change shapes, colors and slot positions.
+// Drag each piece onto its matching slot. Edit PIECES to change art, burst colors and slot positions.
+const load = (src) => Object.assign(new Image(), { src });
+const BG = load('art/bg.webp');
 const PIECES = [
-  { shape: 'circle', color: '#ff595e', slot: [100, 170] },
-  { shape: 'square', color: '#ffca3a', slot: [260, 170] },
-  { shape: 'star', color: '#8ac926', slot: [180, 260] },
-  { shape: 'triangle', color: '#1fb6ff', slot: [100, 350] },
-  { shape: 'hex', color: '#ff7bd5', slot: [260, 350] },
+  { art: load('art/circle.webp'), color: '#ff595e', slot: [100, 170] },
+  { art: load('art/square.webp'), color: '#ffca3a', slot: [260, 170] },
+  { art: load('art/star.webp'), color: '#8ac926', slot: [180, 260] },
+  { art: load('art/triangle.webp'), color: '#1fb6ff', slot: [100, 350] },
+  { art: load('art/hex.webp'), color: '#ff7bd5', slot: [260, 350] },
 ];
-const SIDES = { triangle: 3, square: 4, hex: 6, circle: 40 };
 
 window.Game = {
   pieces: [], held: null,
@@ -39,23 +40,12 @@ window.Game = {
     const p = this.pieces.find((q) => !q.done);
     return { type: 'drag', path: [p.home, p.slot] };
   },
-  shape(g, kind, x, y, r, color) {
-    if (kind === 'star') return R.star(x, y, r, color);
-    const n = SIDES[kind], turn = kind === 'square' ? Math.PI / 4 : -Math.PI / 2;
-    g.beginPath();
-    for (let i = 0; i < n; i++) g.lineTo(x + Math.cos(turn + i * 2 * Math.PI / n) * r, y + Math.sin(turn + i * 2 * Math.PI / n) * r);
-    g.closePath(); g.lineJoin = 'round'; g.lineWidth = 8; g.fillStyle = g.strokeStyle = color; g.stroke(); g.fill();
-  },
   draw(g) {
-    R.box(30, 95, 300, 335, 28, '#f3e9d2', 8);
-    for (const p of this.pieces) if (!p.done) {
-      this.shape(g, p.shape, p.slot[0], p.slot[1], 32, '#c9b88f'); this.shape(g, p.shape, p.slot[0], p.slot[1] + 4, 29, '#dccda6');
-    }
-    for (const p of [...this.pieces].sort((a, b) => (a === this.held) - (b === this.held))) {
-      const r = p === this.held ? 37 : 32;
-      this.shape(g, p.shape, p.x, p.y + (p.done ? 3 : 7), r, R.shade(p.color, -0.35));
-      this.shape(g, p.shape, p.x, p.y, r, p.color);
-      g.fillStyle = 'rgba(255,255,255,.45)'; g.beginPath(); g.ellipse(p.x - 9, p.y - 9, 7, 4, -0.7, 0, 7); g.fill();
-    }
+    R.cover(BG);
+    R.box(30, 95, 300, 335, 28, '#fff8ea', 8);
+    g.globalAlpha = 0.25;
+    for (const p of this.pieces) if (!p.done) R.sprite(p.art, ...p.slot, 76);
+    g.globalAlpha = 1;
+    for (const p of [...this.pieces].sort((a, b) => (a === this.held) - (b === this.held))) R.sprite(p.art, p.x, p.y, p === this.held ? 90 : 78);
   },
 };

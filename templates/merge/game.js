@@ -1,5 +1,7 @@
 // Drag a gem onto one of the same level: they become one gem a level higher.
-const COLORS = ['#5ec8ff', '#7ae582', '#ffd166', '#ff8c42', '#ff5d8f', '#c77dff', '#ffffff'];
+const load = (src) => Object.assign(new Image(), { src });
+const GEMS = [load('art/gem1.webp'), load('art/gem2.webp'), load('art/gem3.webp'), load('art/gem4.webp'), load('art/gem5.webp'), load('art/gem6.webp'), load('art/gem7.webp')];
+const COLORS = ['#3fe0dc', '#ffd23f', '#ff9a2e', '#ff6fc0', '#a45cff', '#3a7bff', '#ffffff'], BG = load('art/bg.webp');
 const N = 4, CELL = 78, X0 = 180 - (N * CELL) / 2, Y0 = 150;
 const pos = (i) => [X0 + (i % N + 0.5) * CELL, Y0 + (Math.floor(i / N) + 0.5) * CELL];
 const cellAt = (x, y) => {
@@ -37,23 +39,15 @@ window.Game = {
   },
   update(dt) { for (const k in this.pop) if ((this.pop[k] -= dt * 4) <= 0) delete this.pop[k]; },
   hint() { const [a, b] = this.pair(); return { type: 'drag', path: [pos(a), pos(b)] }; },
-  gem(g, x, y, level, k = 1) {
-    const r = (20 + level * 2) * k, sides = 5 + (level % 4), col = COLORS[level];
-    const poly = (rr, dy) => { g.beginPath(); for (let i = 0; i < sides; i++) { const a = -Math.PI / 2 + i * 2 * Math.PI / sides; g.lineTo(x + Math.cos(a) * rr, y + dy + Math.sin(a) * rr); } g.closePath(); };
-    g.lineJoin = 'round'; g.lineWidth = 6;
-    g.fillStyle = g.strokeStyle = R.shade(col, -0.4); poly(r, 4); g.stroke(); g.fill();
-    g.fillStyle = g.strokeStyle = col; poly(r, 0); g.stroke(); g.fill();
-    g.fillStyle = R.shade(col, 0.45); poly(r * 0.6, -2); g.fill();
-    R.text(level + 1, x, y - 1, 18 * k, R.shade(col, -0.6));
-  },
+  gem(x, y, level, k = 1) { R.sprite(GEMS[level], x, y, (54 + level * 2) * k); },
   draw(g) {
-    R.box(X0 - 12, Y0 - 12, N * CELL + 24, N * CELL + 24, 24, '#3d1b4d', 8);
+    R.cover(BG);
+    R.box(X0 - 12, Y0 - 12, N * CELL + 24, N * CELL + 24, 28, '#b592ff', 8);
     for (let i = 0; i < N * N; i++) {
       const [x, y] = pos(i);
-      g.fillStyle = 'rgba(255,255,255,.09)'; g.beginPath(); g.roundRect(x - 35, y - 35, 70, 70, 14); g.fill();
-      if (this.cells[i] !== null && i !== this.from) this.gem(g, x, y, this.cells[i], 1 + 0.35 * Math.sin((this.pop[i] ?? 0) * Math.PI));
+      g.fillStyle = '#f4ecff'; g.beginPath(); g.roundRect(x - 36, y - 36, 72, 72, 16); g.fill();
+      if (this.cells[i] !== null && i !== this.from) this.gem(x, y, this.cells[i], 1 + 0.35 * Math.sin((this.pop[i] ?? 0) * Math.PI));
     }
-    if (this.from >= 0) this.gem(g, this.x, this.y - 10, this.cells[this.from], 1.2);
-    R.text('Best gem: ' + (Math.max(...this.cells.filter((v) => v !== null)) + 1), 180, 530, 24);
+    if (this.from >= 0) this.gem(this.x, this.y - 10, this.cells[this.from], 1.2);
   },
 };

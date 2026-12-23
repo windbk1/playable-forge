@@ -6,7 +6,8 @@
   "palette": {
     "bg": "#7cc8ff",
     "primary": "#ffd23f",
-    "text": "#ffffff"
+    "text": "#ffffff",
+    "hud": "#6a5cf0"
   },
   "tutorial": "Pull back, then let go!",
   "winAfterActions": 4,

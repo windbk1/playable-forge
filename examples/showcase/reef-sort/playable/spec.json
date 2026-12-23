@@ -6,7 +6,8 @@
   "palette": {
     "bg": "#3fd5e8",
     "primary": "#ffd23f",
-    "text": "#ffffff"
+    "text": "#ffffff",
+    "hud": "#1487c9"
   },
   "tutorial": "Tap a tank, then another!",
   "winAfterActions": 3,

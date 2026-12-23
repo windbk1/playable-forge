@@ -4,9 +4,10 @@ window.SPEC = {
   "orientation": "portrait",
   "storeUrl": "",
   "palette": {
-    "bg": "#5a2a6e",
-    "primary": "#7ae582",
-    "text": "#ffffff"
+    "bg": "#d3b6ff",
+    "primary": "#ffd23f",
+    "text": "#ffffff",
+    "hud": "#8b5cf6"
   },
   "tutorial": "Drag same gems together!",
   "winAfterActions": 7,
@@ -14,6 +15,7 @@ window.SPEC = {
   "endCard": {
     "title": "Mega gem!",
     "lose": "So close!",
-    "cta": "PLAY NOW"
+    "cta": "PLAY NOW",
+    "overlay": "#8b5cf6"
   }
 };

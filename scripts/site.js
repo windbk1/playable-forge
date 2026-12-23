@@ -10,6 +10,9 @@ const CORE = ['core', 'inline', 'networks', 'validate', 'zip'];
 fs.rmSync(out, { recursive: true, force: true });
 fs.cpSync(path.join(root, 'site'), out, { recursive: true });
 fs.cpSync(path.join(root, 'templates'), path.join(out, 'templates'), { recursive: true });
+// A static host cannot list folders, so the page reads the art file names from here.
+const names = fs.readdirSync(path.join(root, 'templates')).filter((t) => !t.startsWith('_') && !t.startsWith('.'));
+fs.writeFileSync(path.join(out, 'templates/art.json'), JSON.stringify(Object.fromEntries(names.map((t) => [t, fs.readdirSync(path.join(root, 'templates', t, 'art')).map((f) => `art/${f}`)]))));
 fs.mkdirSync(path.join(out, 'src')); fs.mkdirSync(path.join(out, 'showcase'));
 for (const f of CORE) fs.copyFileSync(path.join(root, `src/${f}.js`), path.join(out, `src/${f}.js`));
 

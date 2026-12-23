@@ -70,11 +70,15 @@ $('all').onclick = () => save(zip(results.map((r) => ({ name: `${name}-${r.netwo
 
 for (const t of SAMPLES) {
   const button = el('button', t);
-  button.onclick = () => open(async () => load(new Map(await Promise.all([['index.html', '_runtime'], ['runtime.js', '_runtime'], ['game.js', t], ['spec.js', t]].map(async ([f, dir]) => {
-    const res = await fetch(`templates/${dir}/${f}`);
-    if (!res.ok) throw new Error(`${res.status} for ${f}`);
-    return [f, await bytesOf(res)];
-  }))), t));
+  button.onclick = () => open(async () => {
+    const get = async (dir, f) => {
+      const res = await fetch(`templates/${dir}/${f}`);
+      if (!res.ok) throw new Error(`${res.status} for ${f}`);
+      return [f, await bytesOf(res)];
+    };
+    const art = await (await fetch('templates/art.json')).json();
+    return load(new Map(await Promise.all([get('_runtime', 'index.html'), get('_runtime', 'runtime.js'), ...['game.js', 'spec.js', ...art[t]].map((f) => get(t, f))])), t);
+  });
   $('samples').append(button, ' ');
 }
 for (const [id, title] of SHOWCASE) {

@@ -4,9 +4,10 @@ window.SPEC = {
   "orientation": "portrait",
   "storeUrl": "",
   "palette": {
-    "bg": "#1d2b53",
-    "primary": "#ffcc00",
-    "text": "#ffffff"
+    "bg": "#8fb4ff",
+    "primary": "#ffd23f",
+    "text": "#ffffff",
+    "hud": "#5b7cfa"
   },
   "tutorial": "Tap the stars!",
   "winAfterActions": 5,
@@ -14,6 +15,7 @@ window.SPEC = {
   "endCard": {
     "title": "You did it!",
     "lose": "So close!",
-    "cta": "PLAY NOW"
+    "cta": "PLAY NOW",
+    "overlay": "#7a6cf0"
   }
 };

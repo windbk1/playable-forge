@@ -1,10 +1,9 @@
 // sort template with the sprites cut from gameplay.mp4 (see crops.json).
 const load = (src) => Object.assign(new Image(), { src });
 const ART = { R: load('art/red.png'), Y: load('art/yellow.png'), V: load('art/purple.png'), B: load('art/blue.png') }, BG = load('art/bg.jpg');
-const scene = (g, hud) => {
+const scene = (g) => {
   const w = R.right - R.left, h = R.bottom - R.top, k = Math.max(w / BG.width, h / BG.height);
   g.drawImage(BG, R.left + (w - BG.width * k) / 2, R.bottom - BG.height * k, BG.width * k, BG.height * k);
-  if (!R.ended) R.box(14, 8, 332, 66, 24, hud, 5);
 };
 const TUBES = ['RYVR', 'VRYV', 'YVRY', '', ''];
 const COLOR = { R: '#ff5d5d', B: '#2fb5f0', V: '#9a5cf0', Y: '#ffc52e' };
@@ -56,7 +55,7 @@ window.Game = {
     return { type: 'tap', x: X(i), y: 400 };
   },
   draw(g) {
-    scene(g, '#1487c9');
+    scene(g);
     for (let i = 0; i < 14; i++) { const x = (i * 97) % 360, y = 640 - ((R.t * (18 + i * 3) + i * 71) % 560); g.strokeStyle = 'rgba(255,255,255,.25)'; g.lineWidth = 2; g.beginPath(); g.arc(x, y, 3 + i % 4 * 2, 0, 7); g.stroke(); }
     this.tubes.forEach((t, i) => {
       const x = X(i);

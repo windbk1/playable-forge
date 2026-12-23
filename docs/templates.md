@@ -25,7 +25,7 @@ npx playable-forge my-playable -s <store-url>          # package it
 npx playable-forge test playables                      # auto-play every output
 ```
 
-All art is drawn in code, so a packaged template is about 20 KB. Every template is tested on all 11 networks.
+Each template ships its own art in `art/`; a packaged template is 26–92 KB. Every template is tested on all 11 networks.
 
 ## Files
 | file | |
@@ -49,6 +49,8 @@ All art is drawn in code, so a packaged template is about 20 KB. Every template 
   "endCard": { "title": "Well done!", "lose": "Try again!", "cta": "PLAY NOW" }
 }
 ```
+
+`palette.hud` (optional) is the colour of the panel behind the top text. Default: `palette.bg`.
 
 `endCard.overlay` (optional) is the colour laid over the game behind the end card, for example `"#ff6f91"`. Default: dark.
 
@@ -75,11 +77,13 @@ The game draws on a 360×640 stage that the shell scales and centers on any scre
 | `R.action()` | count one success. Reaching `winAfterActions` wins |
 | `R.end(won)` | end now |
 | `R.text`, `R.fitText`, `R.box`, `R.ball`, `R.star`, `R.hand`, `R.shade` | drawing helpers |
+| `R.sprite(img, x, y, width)`, `R.cover(img)` | an image centered on a point, an image filling the whole screen |
 | `R.burst(x, y, color)`, `R.shake()`, `R.sfx('pick' \| 'good' \| 'miss' \| 'win')` | feedback |
 
 ## Your own art
 Put images next to `game.js` and load them with a **literal** path, so the packer can find and inline them:
 ```js
 const cake = new Image(); cake.src = 'art/cake.png';
+// in draw(): R.sprite(cake, 180, 320, 72);
 ```
 [The showcase](showcase.md) has three complete examples.

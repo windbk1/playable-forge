@@ -4,9 +4,10 @@ window.SPEC = {
   "orientation": "portrait",
   "storeUrl": "",
   "palette": {
-    "bg": "#2b6cb0",
-    "primary": "#ff9f1c",
-    "text": "#ffffff"
+    "bg": "#8fd3ff",
+    "primary": "#ffd23f",
+    "text": "#ffffff",
+    "hud": "#2f8df5"
   },
   "tutorial": "Pull back and release!",
   "winAfterActions": 4,
@@ -14,6 +15,7 @@ window.SPEC = {
   "endCard": {
     "title": "Bullseye!",
     "lose": "So close!",
-    "cta": "PLAY NOW"
+    "cta": "PLAY NOW",
+    "overlay": "#2f8df5"
   }
 };

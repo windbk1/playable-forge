@@ -1,7 +1,8 @@
 // Swipe a tile in its arrow direction; it leaves if nothing is in the way. Edit LEVEL (U R D L, . = empty).
+const BG = Object.assign(new Image(), { src: 'art/bg.webp' });
 const LEVEL = ['URR', 'LUD', 'LDR'];
 const DIR = { U: [0, -1], R: [1, 0], D: [0, 1], L: [-1, 0] };
-const COLOR = { U: '#ff6b6b', R: '#ffd166', D: '#4cc9f0', L: '#b388ff' };
+const COLOR = { U: '#ff6f7d', R: '#ffb627', D: '#38b6ff', L: '#a678ff' };
 const N = LEVEL.length, CELL = 92, X0 = 180 - (N * CELL) / 2, Y0 = 330 - (N * CELL) / 2;
 const center = (t) => [X0 + (t.c + 0.5) * CELL, Y0 + (t.r + 0.5) * CELL];
 
@@ -40,13 +41,14 @@ window.Game = {
     return { type: 'drag', path: [[x, y], [x + dx * 80, y + dy * 80]] };
   },
   draw(g) {
-    R.box(X0 - 14, Y0 - 14, N * CELL + 28, N * CELL + 28, 26, '#0a4f4c', 8);
+    R.cover(BG);
+    R.box(X0 - 14, Y0 - 14, N * CELL + 28, N * CELL + 28, 30, '#e9fffa', 8);
     for (const t of this.tiles) {
       const [cx, cy] = center(t), [dx, dy] = DIR[t.d], b = Math.sin(t.bump * 12) * 6 * t.bump;
       g.save(); g.translate(cx + t.x + dx * b, cy + t.y + dy * b);
-      R.box(-40, -42, 80, 78, 18, COLOR[t.d], 7);
-      g.rotate(Math.atan2(dy, dx)); g.fillStyle = '#fff';
-      g.beginPath(); g.moveTo(26, 0); g.lineTo(2, -22); g.lineTo(2, -9); g.lineTo(-24, -9); g.lineTo(-24, 9); g.lineTo(2, 9); g.lineTo(2, 22); g.closePath(); g.fill();
+      R.box(-41, -43, 82, 78, 22, COLOR[t.d], 8);
+      g.translate(0, -3); g.rotate(Math.atan2(dy, dx)); g.fillStyle = g.strokeStyle = '#fff'; g.lineWidth = 5; g.lineJoin = 'round';
+      g.beginPath(); g.moveTo(26, 0); g.lineTo(2, -22); g.lineTo(2, -9); g.lineTo(-24, -9); g.lineTo(-24, 9); g.lineTo(2, 9); g.lineTo(2, 22); g.closePath(); g.stroke(); g.fill();
       g.restore();
     }
   },

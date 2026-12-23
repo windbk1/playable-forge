@@ -1,4 +1,6 @@
 // Tap the targets. Replace with the video's core mechanic; call R.action() per success.
+const load = (src) => Object.assign(new Image(), { src });
+const STAR = load('art/star.webp'), BG = load('art/bg.webp');
 window.Game = {
   stars: [],
   init() { for (let i = 0; i < 3; i++) this.spawn(); },
@@ -15,11 +17,11 @@ window.Game = {
     R.burst(s.x, s.y, '#ffe066'); R.sfx('good'); this.spawn(); R.action();
   },
   hint() { const s = this.stars[0]; return { type: 'tap', x: s.x, y: s.y }; },
-  draw() {
+  draw(g) {
+    R.cover(BG);
     for (const s of this.stars) {
-      const k = Math.min(1, s.age * 5), r = 36 * k * (1 + 0.05 * Math.sin(R.t * 4 + s.x));
-      R.star(s.x, s.y + 5, r, '#b36b00', Math.sin(R.t * 2 + s.y) * 0.15);
-      R.star(s.x, s.y, r, '#ffc93c', Math.sin(R.t * 2 + s.y) * 0.15);
+      const k = Math.min(1, s.age * 5) * (1 + 0.05 * Math.sin(R.t * 4 + s.x));
+      g.save(); g.translate(s.x, s.y); g.rotate(Math.sin(R.t * 2 + s.y) * 0.15); R.sprite(STAR, 0, 0, 90 * k); g.restore();
     }
   },
 };

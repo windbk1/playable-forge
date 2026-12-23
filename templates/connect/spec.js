@@ -4,9 +4,10 @@ window.SPEC = {
   "orientation": "portrait",
   "storeUrl": "",
   "palette": {
-    "bg": "#26304a",
-    "primary": "#4ade80",
-    "text": "#ffffff"
+    "bg": "#ffe08a",
+    "primary": "#ffd23f",
+    "text": "#ffffff",
+    "hud": "#ff9f43"
   },
   "tutorial": "Connect the same colors!",
   "winAfterActions": 4,
@@ -14,6 +15,7 @@ window.SPEC = {
   "endCard": {
     "title": "Power on!",
     "lose": "So close!",
-    "cta": "PLAY NOW"
+    "cta": "PLAY NOW",
+    "overlay": "#ff6f91"
   }
 };

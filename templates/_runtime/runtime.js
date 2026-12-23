@@ -61,6 +61,13 @@
     }
     g.closePath(); g.lineJoin = 'round'; g.lineWidth = r * 0.22; g.strokeStyle = g.fillStyle = color; g.stroke(); g.fill();
   };
+  // Image centered on x, y at the given width. Load it with a literal path: img.src = 'art/x.webp'.
+  R.sprite = (img, x, y, w) => { const h = w * img.height / img.width; g.drawImage(img, x - w / 2, y - h / 2, w, h); };
+  // Image over the whole visible screen, its bottom edge at y.
+  R.cover = (img, y = R.bottom) => {
+    const w = R.right - R.left, k = Math.max(w / img.width, (y - R.top) / img.height) * 1.03;
+    g.drawImage(img, 180 - img.width * k / 2, y + 9 - img.height * k, img.width * k, img.height * k);
+  };
   R.hand = (x, y, pressed = Math.sin(R.t * 6) > 0) => {
     g.save(); g.translate(x, y); g.scale(pressed ? 0.92 : 1.05, pressed ? 0.92 : 1.05); g.rotate(-0.25);
     if (pressed) { g.strokeStyle = 'rgba(255,255,255,.8)'; g.lineWidth = 3; g.beginPath(); g.arc(0, 0, 20, 0, 7); g.stroke(); }
@@ -149,10 +156,11 @@
     g.fillStyle = bg; g.fillRect(R.left - 9, R.top - 9, R.right - R.left + 18, R.bottom - R.top + 18);
     Game.draw(g);
     if (!R.ended) {
-      R.fitText(R.tutorial ? S.tutorial : S.title, 180, 34, 28, 330);
+      R.box(14, 8, 332, 66, 24, S.palette.hud ?? S.palette.bg);
+      R.fitText(R.tutorial ? S.tutorial : S.title, 180, 34, 26, 300);
       const n = S.winAfterActions, w = Math.min(26, 260 / n);
       for (let i = 0; i < n; i++) {
-        g.fillStyle = i < R.actions ? S.palette.primary : 'rgba(255,255,255,.25)';
+        g.fillStyle = i < R.actions ? S.palette.primary : 'rgba(255,255,255,.35)';
         g.beginPath(); g.roundRect(180 - n * w / 2 + i * w + 2, 58, w - 4, 8, 4); g.fill();
       }
       if (R.tutorial) drawHint();

@@ -14,7 +14,8 @@ First stable release. From here semver covers the CLI, the Node API and the temp
 - `video --crops`: sprites cut from the video, with background removal. The palette is read from the video into `spec.json`.
 - `audio` command, `--target-size`, `--max-image`, `--orientation`.
 - `playable-forge/core`: the packager without Node imports, and a demo site that uses it.
-- `endCard.overlay` in `spec.json`: colour behind the end card.
+- `endCard.overlay` and `palette.hud` in `spec.json`: colours behind the end card and the top text.
+- `R.sprite` and `R.cover` for drawing images. Every template now has its own bright art in `art/`.
 - Showcase: three gameplay videos turned into playables.
 
 ### Changed

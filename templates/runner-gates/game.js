@@ -1,4 +1,6 @@
 // Steer the crowd through the better gate, then beat the enemy crowd. Edit GATES: [left, right] per row.
+const load = (src) => Object.assign(new Image(), { src });
+const BLUE = load('art/blue.webp'), RED = load('art/red.webp'), BG = load('art/bg.webp');
 const GATES = [['+10', '-5'], ['-8', 'x2'], ['+15', '+5'], ['÷2', 'x2'], ['x2', '-20']];
 const ENEMY = 60, SPEED = 9, FIRST = 12, STEP = 13, BOSS = FIRST + GATES.length * STEP + 2;
 const HORIZON = 170, FLOOR = 520;
@@ -37,11 +39,9 @@ window.Game = {
     const to = 180 + (this.best(this.next) ? 0.5 : -0.5) * 165;
     return { type: 'drag', path: [[180 + this.target * 165, 560], [to, 560]] };
   },
-  crowd(g, x, y, n, color, k) {
+  crowd(g, x, y, n, art, color, k) {
     SPOTS.slice(0, Math.min(n, SPOTS.length)).map((s, i) => [...s, i]).sort((a, b) => a[1] - b[1]).forEach(([dx, dy, i]) => {
-      const px = x + dx * k, py = y + dy * k - Math.abs(Math.sin(R.t * 10 + i)) * 4 * k;
-      g.fillStyle = R.shade(color, -0.3); g.beginPath(); g.roundRect(px - 6 * k, py - 15 * k, 12 * k, 17 * k, 5 * k); g.fill();
-      R.ball(px, py - 19 * k, 6.5 * k, color);
+      R.sprite(art, x + dx * k, y + dy * k - (19 + Math.abs(Math.sin(R.t * 10 + i)) * 4) * k, 29 * k);
     });
     const label = String(n), w = 24 + label.length * 13;
     g.fillStyle = color; g.beginPath(); g.roundRect(x - w / 2, y - 98 * k - 14, w, 30, 15); g.fill();
@@ -52,20 +52,23 @@ window.Game = {
       const a = project(x1, z1), b = project(x2, z1), c = project(x2, z2), d = project(x1, z2);
       g.fillStyle = color; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.lineTo(c[0], c[1]); g.lineTo(d[0], d[1]); g.fill();
     };
-    g.fillStyle = '#7ccf6b'; g.fillRect(R.left, HORIZON + 22, R.right - R.left, R.bottom - HORIZON);
-    quad(-1.12, 1.12, -4, 70, '#ffffff'); quad(-1.04, 1.04, -4, 70, '#8d99ae');
+    R.cover(BG, HORIZON + 20);
+    const grass = g.createLinearGradient(0, HORIZON, 0, R.bottom);
+    grass.addColorStop(0, '#a5e04a'); grass.addColorStop(1, '#5fc23a');
+    g.fillStyle = grass; g.fillRect(R.left - 9, HORIZON + 22, R.right - R.left + 18, R.bottom - HORIZON);
+    quad(-1.12, 1.12, -4, 70, '#ffffff'); quad(-1.04, 1.04, -4, 70, '#ffdca8');
     for (let i = 0; i < 16; i++) { const z = i * 5 - (this.z % 5) - 4; quad(-0.02, 0.02, z, z + 2, '#ffffff'); }
-    if (!this.fighting) { const dz = BOSS - this.z + 3; if (dz < 45) { const [x, y, k] = project(0, dz); this.crowd(g, x, y, this.foe, '#ff4d4d', k * 1.3); } }
-    else this.crowd(g, 180, 400, Math.max(0, this.foe), '#ff4d4d', 1);
+    if (!this.fighting) { const dz = BOSS - this.z + 3; if (dz < 45) { const [x, y, k] = project(0, dz); this.crowd(g, x, y, this.foe, RED, '#ff4d4d', k * 1.3); } }
+    else this.crowd(g, 180, 400, Math.max(0, this.foe), RED, '#ff4d4d', 1);
     for (let i = GATES.length - 1; i >= this.next; i--) {
       const dz = FIRST + i * STEP - this.z;
       if (dz > 45) continue;
       GATES[i].forEach((op, s) => {
         const [x, y, k] = project(s ? 0.5 : -0.5, dz), good = op[0] === '+' || op[0] === 'x', w = 150 * k, h = 110 * k;
-        g.fillStyle = good ? 'rgba(46,160,255,.75)' : 'rgba(255,70,70,.75)'; g.beginPath(); g.roundRect(x - w / 2, y - h, w, h, 10 * k); g.fill();
+        g.fillStyle = good ? 'rgba(40,170,255,.8)' : 'rgba(255,90,120,.8)'; g.beginPath(); g.roundRect(x - w / 2, y - h, w, h, 10 * k); g.fill();
         g.strokeStyle = '#fff'; g.lineWidth = 5 * k; g.stroke(); R.text(op, x, y - h / 2, 46 * k, '#fff');
       });
     }
-    if (this.count > 0) this.crowd(g, 180 + this.x * 165, 500, this.count, '#3aa0ff', 1);
+    if (this.count > 0) this.crowd(g, 180 + this.x * 165, 500, this.count, BLUE, '#3a8dff', 1);
   },
 };

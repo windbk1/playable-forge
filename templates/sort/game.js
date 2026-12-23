@@ -1,6 +1,8 @@
 // Tap a tube, then another: the top balls of one color move over. Edit TUBES (bottom to top, one letter per color).
-const TUBES = ['RGBR', 'BRGB', 'GBRG', '', ''];
-const COLOR = { R: '#ff595e', G: '#6bd968', B: '#3a9bff' };
+const load = (src) => Object.assign(new Image(), { src });
+const BALL = { R: load('art/red.webp'), Y: load('art/yellow.webp'), B: load('art/blue.webp') }, BG = load('art/bg.webp');
+const TUBES = ['RYBR', 'BRYB', 'YBRY', '', ''];
+const COLOR = { R: '#ff595e', Y: '#ffd23f', B: '#3a9bff' };
 const CAP = 4, R0 = 21, GAP = 64, X = (i) => 180 + (i - (TUBES.length - 1) / 2) * GAP, BASE = 470;
 const ballY = (n) => BASE - 26 - n * (R0 * 2 + 1);
 const run = (t) => { let n = 0; while (n < t.length && t[t.length - 1 - n] === t[t.length - 1]) n++; return n; };
@@ -49,15 +51,16 @@ window.Game = {
     return { type: 'tap', x: X(i), y: 400 };
   },
   draw(g) {
+    R.cover(BG);
     this.tubes.forEach((t, i) => {
       const x = X(i);
-      g.fillStyle = 'rgba(255,255,255,.14)'; g.strokeStyle = done(t) ? R.spec.palette.primary : 'rgba(255,255,255,.75)'; g.lineWidth = 4;
+      g.fillStyle = 'rgba(255,255,255,.6)'; g.strokeStyle = done(t) ? R.spec.palette.primary : '#ffffff'; g.lineWidth = 4;
       g.beginPath(); g.roundRect(x - 27, 270, 54, BASE - 270, [8, 8, 27, 27]); g.fill(); g.stroke();
       [...t].forEach((c, n) => {
         const f = this.fly.find((q) => q.tube === i && q.slot === n), lift = i === this.sel && n >= t.length - run(t) ? 34 : 0;
         let bx = x, by = ballY(n) - lift;
         if (f) { const k = Math.max(0, f.t); bx = f.x0 + (x - f.x0) * k; by = f.y0 + (by - f.y0) * k - Math.sin(k * Math.PI) * 110; }
-        R.ball(bx, by, R0, COLOR[c]);
+        R.sprite(BALL[c], bx, by, R0 * 2 + 2);
       });
     });
   },

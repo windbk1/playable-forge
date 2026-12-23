@@ -2,10 +2,9 @@
 const load = (src) => Object.assign(new Image(), { src });
 const UFOS = [load('art/ufo-pink.png'), load('art/ufo-blue.png')], PLANET = load('art/planet.png'), SHOT = load('art/slingshot.png'), BG = load('art/bg.jpg');
 const sprite = (g, im, x, y, w) => g.drawImage(im, x - w / 2, y - w * im.height / im.width / 2, w, w * im.height / im.width);
-const scene = (g, hud) => {
+const scene = (g) => {
   const w = R.right - R.left, h = R.bottom - R.top, k = Math.max(w / BG.width, h / BG.height);
   g.drawImage(BG, R.left + (w - BG.width * k) / 2, R.bottom - BG.height * k, BG.width * k, BG.height * k);
-  if (!R.ended) R.box(14, 8, 332, 66, 24, hud, 5);
 };
 const TARGETS = [[180, 190], [80, 230], [290, 250], [130, 130]];
 const SLING = [180, 500], G = 700, POWER = 9, MAX = 110, FLIGHT = 0.75;
@@ -50,7 +49,7 @@ window.Game = {
     return { type: 'drag', path: [SLING, [x, y]] };
   },
   draw(g) {
-    scene(g, '#6a5cf0');
+    scene(g);
     this.targets.forEach((t, i) => sprite(g, UFOS[t.kind], t.x, t.y + Math.sin(R.t * 2 + i) * 3, 84));
     const p = this.pull ?? SLING;
     const band = (x) => { g.strokeStyle = '#ff6f91'; g.lineWidth = 7; g.beginPath(); g.moveTo(x, SLING[1] - 6); g.lineTo(...p); g.stroke(); };

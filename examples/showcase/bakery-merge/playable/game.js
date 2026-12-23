@@ -1,10 +1,9 @@
 // merge template with the sprites cut from gameplay.mp4 (see crops.json).
 const load = (src) => Object.assign(new Image(), { src });
 const ART = [load('art/cookie.png'), load('art/donut.png'), load('art/cupcake.png'), load('art/cake.png'), load('art/crown.png')], BG = load('art/bg.jpg');
-const scene = (g, hud) => {
+const scene = (g) => {
   const w = R.right - R.left, h = R.bottom - R.top, k = Math.max(w / BG.width, h / BG.height);
   g.drawImage(BG, R.left + (w - BG.width * k) / 2, R.bottom - BG.height * k, BG.width * k, BG.height * k);
-  if (!R.ended) R.box(14, 8, 332, 66, 24, hud, 5);
 };
 const COLORS = ['#e0a052', '#ff7fb0', '#4fb3d9', '#ff9ec4', '#ffc233'];
 const N = 4, CELL = 78, X0 = 180 - (N * CELL) / 2, Y0 = 150;
@@ -49,7 +48,7 @@ window.Game = {
     g.drawImage(im, x - im.width * s / 2, y - im.height * s / 2, im.width * s, im.height * s);
   },
   draw(g) {
-    scene(g, '#ff6f91');
+    scene(g);
     R.box(X0 - 12, Y0 - 12, N * CELL + 24, N * CELL + 24, 24, '#ff9db5', 8);
     for (let i = 0; i < N * N; i++) {
       const [x, y] = pos(i);

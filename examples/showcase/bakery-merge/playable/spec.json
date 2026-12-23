@@ -6,7 +6,8 @@
   "palette": {
     "bg": "#ffe3cf",
     "primary": "#ffd23f",
-    "text": "#ffffff"
+    "text": "#ffffff",
+    "hud": "#ff6f91"
   },
   "tutorial": "Drag to merge!",
   "winAfterActions": 4,

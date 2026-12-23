@@ -4,9 +4,10 @@ window.SPEC = {
   "orientation": "portrait",
   "storeUrl": "",
   "palette": {
-    "bg": "#22406e",
-    "primary": "#ffca3a",
-    "text": "#ffffff"
+    "bg": "#ffc2dc",
+    "primary": "#ffd23f",
+    "text": "#ffffff",
+    "hud": "#ff6fa5"
   },
   "tutorial": "Tap a tube, then another!",
   "winAfterActions": 3,
@@ -14,6 +15,7 @@ window.SPEC = {
   "endCard": {
     "title": "All sorted!",
     "lose": "So close!",
-    "cta": "PLAY NOW"
+    "cta": "PLAY NOW",
+    "overlay": "#ff6fa5"
   }
 };
